@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalmSpace — Support for Stressed Minds</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">CalmSpace</a>
+      <nav>
+        <a href="#tools">Quick Help</a>
+        <a href="#tips">Tips</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">You're not alone</div>
+    <h1>Feeling overwhelmed?<br>Take a gentle breath.</h1>
+    <p>This is a quiet space made for moments when stress feels heavy. No pressure — just simple tools and kind support.</p>
+    <a href="#tools" class="btn">Try a calming exercise</a>
+    <a href="#resources" class="btn btn-outline">Get support now</a>
+  </section>
+
+  <!-- Quick Tools -->
+  <section id="tools" style="background: white;">
+    <div class="container">
+      <h2 class="section-title">Quick Relief Tools</h2>
+      <p class="section-subtitle">Simple exercises you can do right now, wherever you are</p>
+
+      <div class="tools-grid">
+        <!-- Breathing -->
+        <div class="tool-card">
+          <h3>Box Breathing</h3>
+          <p>A proven technique used by many to calm the nervous system in just a few minutes.</p>
+          <div class="breath-container">
+            <div class="breath-circle" id="breathCircle">Ready</div>
+            <p class="breath-instruction" id="breathText">Press start when you're ready</p>
+            <button class="btn" id="breathBtn" onclick="toggleBreathing()">Start</button>
+          </div>
+        </div>
+
+        <!-- Grounding -->
+        <div class="tool-card">
+          <h3>5-4-3-2-1 Grounding</h3>
+          <p>Gently bring your attention back to the present moment using your senses.</p>
+          <ul class="grounding-steps">
+            <li><span>5</span> things you can see</li>
+            <li><span>4</span> things you can touch</li>
+            <li><span>3</span> things you can hear</li>
+            <li><span>2</span> things you can smell</li>
+            <li><span>1</span> thing you can taste</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section id="tips">
+    <div class="container">
+      <h2 class="section-title">Gentle Ways to Ease Stress</h2>
+      <p class="section-subtitle">Small steps that can make a real difference</p>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🌊</div>
+          <h3>Name what you're feeling</h3>
+          <p>Simply saying “I feel anxious right now” can reduce the intensity. Naming emotions helps the brain process them.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🚶</div>
+          <h3>Move your body gently</h3>
+          <p>A short walk, stretching, or even shaking out your hands can release physical tension that builds with stress.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📝</div>
+          <h3>Write it down</h3>
+          <p>Spend 5 minutes writing whatever is on your mind. You don’t need to keep it — the act of writing can create distance.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🌙</div>
+          <h3>Protect your rest</h3>
+          <p>Stress and sleep affect each other. Even a short quiet moment or earlier bedtime can help your system recover.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🤝</div>
+          <h3>Reach out to someone</h3>
+          <p>Talking to a trusted friend or family member often lightens the load more than we expect.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">☕</div>
+          <h3>Do one small kind thing</h3>
+          <p>Make a warm drink, step outside for air, or put on soft music. Small acts of care add up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" style="background: white;">
+    <div class="container">
+      <div class="resources-box">
+        <h3>Need more support right now?</h3>
+        <p>If you're in crisis or feeling like you can't cope, please reach out. Help is available, and you deserve support.</p>
+        
+        <a href="https://988lifeline.org" class="helpline" target="_blank" rel="noopener">🇺🇸 988 Suicide & Crisis Lifeline</a>
+        <a href="https://www.iasp.info/suicidalthoughts/" class="helpline" target="_blank" rel="noopener">🌍 Find local help (IASP)</a>
+        <a href="https://www.crisistextline.org" class="helpline" target="_blank" rel="noopener">💬 Crisis Text Line</a>
+
+        <p class="disclaimer">
+          This website offers general wellness information and is not a substitute for professional mental health care. 
+          If you are in immediate danger, please contact emergency services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#tools">Quick Help</a>
+        <a href="#tips">Tips</a>
+        <a href="#resources">Resources</a>
+      </div>
+      <p class="copyright">CalmSpace — A gentle space for stressed minds · 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Box Breathing Animation
+    let breathing = false;
+    let breathInterval;
+    const circle = document.getElementById('breathCircle');
+    const text = document.getElementById('breathText');
+    const btn = document.getElementById('breathBtn');
+
+    function toggleBreathing() {
+      if (breathing) {
+        stopBreathing();
+      } else {
+        startBreathing();
+      }
+    }
+
+    function startBreathing() {
+      breathing = true;
+      btn.textContent = 'Stop';
+      let phase = 0; // 0: inhale, 1: hold, 2: exhale, 3: hold
+
+      function cycle() {
+        circle.classList.remove('inhale', 'exhale');
+        
+        if (phase === 0) {
+          text.textContent = 'Breathe in slowly...';
+          circle.textContent = 'In';
+          circle.classList.add('inhale');
+        } else if (phase === 1) {
+          text.textContent = 'Hold gently...';
+          circle.textContent = 'Hold';
+        } else if (phase === 2) {
+          text.textContent = 'Breathe out slowly...';
+          circle.textContent = 'Out';
+          circle.classList.add('exhale');
+        } else {
+          text.textContent = 'Hold gently...';
+          circle.textContent = 'Hold';
+        }
+
+        phase = (phase + 1) % 4;
+      }
+
+      cycle();
+      breathInterval = setInterval(cycle, 4000);
+    }
+
+    function stopBreathing() {
+      breathing = false;
+      clearInterval(breathInterval);
+      circle.classList.remove('inhale', 'exhale');
+      circle.textContent = 'Ready';
+      text.textContent = 'Press start when you\'re ready';
+      btn.textContent = 'Start';
+    }
+  </script>
+</body>
+</html>
